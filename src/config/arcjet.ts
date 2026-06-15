@@ -22,11 +22,11 @@ const aj = arcjet({
       ],
     }),
     // Create a rate limiting rule with a sliding window algorithm
-    // Allow 5 independent request on 2s interval
+    // Allow 15 independent request on 2s interval
     slidingWindow({
       mode: "LIVE",
       interval: '2s',
-      max: 5
+      max: 15
     })   
   ],
 });

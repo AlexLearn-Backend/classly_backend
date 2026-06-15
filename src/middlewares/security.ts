@@ -20,19 +20,19 @@ export default async function securityMiddleware (
 
     switch (role) {
       case 'admin':
-        limit = 20
-        message = "Administrator request limit exceeded (20 per minute)"
+        limit = 30
+        message = "Administrator request limit exceeded (30 per minute)"
         break;
     
       case "teacher":
       case 'student':
-        limit = 10
-        message = "User request limit exceeded (10 per minute)"
+        limit = 20
+        message = "User request limit exceeded (20 per minute)"
         break;
       
       default:
-        limit = 5
-        message = "Guest request limit exceeded (5 per minute). Please signup for higher limits."
+        limit = 15
+        message = "Guest request limit exceeded (15 per minute). Please signup for higher limits."
         break;
     }
 
