@@ -54,13 +54,17 @@ classesRouter.get('/', async (req, res) => {
       .leftJoin(user, eq(classes.teacherId, user.id))
       .where(whereClause);
 
-    const totalCount = countResult[0]?.count ?? 0;
+    const totalCount = Number(countResult[0]?.count ?? 0);
 
     const classesList = await db
       .select({
         ...getTableColumns(classes),
         subject: { ...getTableColumns(subjects) },
-        teacher: { ...getTableColumns(user) }
+        teacher: {
+          id: user.id,
+          name: user.name,
+          image: user.image,
+        }
       })
       .from(classes)
       .leftJoin(subjects, eq(classes.subjectId, subjects.id))
