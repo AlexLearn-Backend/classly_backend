@@ -96,10 +96,10 @@ classesRouter.get('/', async (req, res) => {
 
 classesRouter.get('/:id', async (req, res) => {
   try {
-    const classId = Number(req.params);
+    const classId = Number(req.params.id);
 
     if (!Number.isFinite(classId))
-      return res.status(400).json({ error: "No class found!" })
+      return res.status(400).json({ error: "Invalid class Id" })
 
     const [classDetails] = await db
       .select({
@@ -130,7 +130,7 @@ classesRouter.get('/:id', async (req, res) => {
   }
   catch (e) {
     console.error(`Error in GET /classes/:id : ${e}`);
-    res.status(500).json({ message: "An error occured when fetching class details!" })
+    res.status(500).json({ message: "An error occurred when fetching class details!" })
   }
 })
 
